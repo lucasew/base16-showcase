@@ -124,33 +124,37 @@ function handleFilesInput(_files: FileList | null) {
 	return Promise.all(files.map(processFile));
 }
 
+function handleDrop(ev: DragEvent) {
+	ev.preventDefault();
+	if (ev.dataTransfer) {
+		handleFilesInput(ev.dataTransfer.files);
+	}
+}
+
+function handleDragOver(ev: DragEvent) {
+	ev.preventDefault();
+}
+
+function handleFileInputChange(ev: Event) {
+	handleFilesInput((ev.target as HTMLInputElement).files);
+}
+
+function handleDoubleClick() {
+	const dataInput = document.getElementById('data-input') as HTMLInputElement;
+	if (!dataInput) return;
+
+	// Replace the listener so repeated clicks cannot register duplicates,
+	// even when the file dialog is cancelled.
+	dataInput.removeEventListener('change', handleFileInputChange);
+	dataInput.addEventListener('change', handleFileInputChange);
+	dataInput.click();
+}
+
 /**
  * Initializes global event listeners for file handling.
  */
 export function initializeThemeListeners() {
 	if (typeof document === 'undefined') return () => {};
-
-	const handleDrop = (ev: DragEvent) => {
-		ev.preventDefault();
-		if (ev.dataTransfer) {
-			handleFilesInput(ev.dataTransfer.files);
-		}
-	};
-
-	const handleDragOver = (ev: DragEvent) => {
-		ev.preventDefault();
-	};
-
-	const handleDoubleClick = () => {
-		const dataInput = document.getElementById('data-input') as HTMLInputElement;
-		if (!dataInput) return;
-
-		// Use onchange property to ensure single listener and handle element replacement
-		dataInput.onchange = (ev: Event) => {
-			handleFilesInput((ev.target as HTMLInputElement).files);
-		};
-		dataInput.click();
-	};
 
 	document.addEventListener('drop', handleDrop);
 	document.addEventListener('dragover', handleDragOver);

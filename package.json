@@ -10,10 +10,10 @@
 		"build": "vite build",
 		"preview": "vite preview",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"lint": "oxlint"
 	},
 	"devDependencies": {
-		"@eslint/js": "^9.39.2",
 		"@inlang/paraglide-js": "^2.5.0",
 		"@sveltejs/adapter-auto": "^7.0.0",
 		"@sveltejs/kit": "^2.49.0",
@@ -25,10 +25,7 @@
 		"@types/node": "^25.2.2",
 		"autoprefixer": "^10.4.22",
 		"daisyui": "^5.5.5",
-		"eslint": "^9.39.2",
-		"eslint-config-prettier": "^10.1.8",
-		"eslint-plugin-svelte": "^3.14.0",
-		"globals": "^17.1.0",
+		"oxlint": "^1.98.0",
 		"postcss": "^8.5.6",
 		"prettier": "^3.8.1",
 		"prettier-plugin-svelte": "^3.4.1",
@@ -38,7 +35,6 @@
 		"tailwindcss": "^4.1.17",
 		"tslib": "^2.8.1",
 		"typescript": "^5.9.3",
-		"typescript-eslint": "^8.53.1",
 		"vite": "^7.2.4"
 	},
 	"dependencies": {
