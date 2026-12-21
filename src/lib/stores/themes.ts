@@ -1,7 +1,7 @@
 import { writable } from 'svelte/store';
 import type { Maybe, Theme } from '$lib/Model';
 
-const _themeStore = writable<Maybe<Record<string, Theme>>>(null);
+const internalThemeStore = writable<Maybe<Record<string, Theme>>>(null);
 
 /**
  * Global store for managing loaded Base16 themes.
@@ -10,17 +10,17 @@ const _themeStore = writable<Maybe<Record<string, Theme>>>(null);
  * The store value is a record mapping theme slugs to `Theme` objects, or `null` if not initialized.
  */
 const themeStore = {
-	subscribe: _themeStore.subscribe,
-	set: _themeStore.set,
+	subscribe: internalThemeStore.subscribe,
+	set: internalThemeStore.set,
 	/**
 	 * Adds a single theme to the store.
 	 * @param slug - The unique identifier for the theme.
 	 * @param theme - The theme object.
 	 */
 	addTheme: (slug: string, theme: Theme) => {
-		_themeStore.update((old) => {
+		internalThemeStore.update((old) => {
 			return {
-				...(old || {}),
+				...old,
 				[slug]: theme
 			};
 		});
